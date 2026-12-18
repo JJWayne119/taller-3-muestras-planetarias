@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Muestras Planetarias y Anomalías</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Registro de Muestras Planetarias</h1>
+      <p class="subtitle">Gestión de muestras geológicas y anomalías biológicas (REST y GraphQL)</p>
+    </div>
+    <div class="transport-switch">
+      <label for="transportMode">Canal activo:</label>
+      <select id="transportMode">
+        <option value="rest">REST (/samples)</option>
+        <option value="graphql">GraphQL (/graphql)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2 id="formTitle">Nueva muestra</h2>
+      <form id="sampleForm" class="form-grid">
+        <input type="hidden" id="sampleId" />
+
+        <div class="field">
+          <label for="title">Título</label>
+          <input id="title" name="title" type="text" required placeholder="Ej. Basalto cristalino" />
+        </div>
+
+        <div class="field">
+          <label for="sector">Sector o bioma de exploración</label>
+          <select id="sector" name="sector" required>
+            <option value="Cráter Norte">Cráter Norte</option>
+            <option value="Subsuelo Alpha">Subsuelo Alpha</option>
+            <option value="Zona Abisal">Zona Abisal</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="status">Estado</label>
+          <select id="status" name="status" required>
+            <option value="Quarantined">Quarantined</option>
+            <option value="Scanning">Scanning</option>
+            <option value="Cataloged">Cataloged</option>
+            <option value="Decommissioned">Decommissioned</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="collectedAt">Fecha de recolección</label>
+          <input id="collectedAt" name="collectedAt" type="date" required />
+        </div>
+
+        <div class="field full-width">
+          <label>Propiedades detectadas</label>
+          <div class="checkbox-group" id="propertiesGroup">
+            <label><input type="checkbox" value="Radioactive" /> Radioactive</label>
+            <label><input type="checkbox" value="Organic" /> Organic</label>
+            <label><input type="checkbox" value="Crystalline" /> Crystalline</label>
+            <label><input type="checkbox" value="Volatile" /> Volatile</label>
+          </div>
+        </div>
+
+        <div class="field full-width">
+          <label for="description">Descripción</label>
+          <textarea id="description" name="description" rows="3" required placeholder="Observaciones de campo o laboratorio..."></textarea>
+        </div>
+
+        <div class="actions full-width">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Guardar muestra</button>
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn" hidden>Cancelar edición</button>
+        </div>
+      </form>
+      <p id="feedback" class="feedback" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="list-header">
+        <h2>Muestras registradas</h2>
+        <button type="button" class="btn btn-secondary" id="refreshBtn">Actualizar</button>
+      </div>
+      <div id="samplesList" class="samples-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
